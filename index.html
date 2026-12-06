@@ -276,6 +276,9 @@ const txUp=()=>{const o=$('#txo');if(!o)return;const a=txSum($('#txa').value),r=
 document.addEventListener('input',e=>{const t=e.target;if(t.id=='txa'||t.id=='txr')txUp();if(t.id=='kmr'){kmT=cNum(t.value)||0;kmShow()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id=='txr'){const n=cNum(t.value);S.acct=S.acct||{};S.acct.txr=isNaN(n)?10:n;save()}});
 
+
+/* 關掉瀏覽器的輸入記憶建議 */
+{const nf=r=>{(r.querySelectorAll?r.querySelectorAll('input:not([type=file]):not([type=hidden]),textarea'):[]).forEach(t=>{if(t.getAttribute('autocomplete')!='off'&&!t.hasAttribute('list')){t.setAttribute('autocomplete','off');t.setAttribute('autocorrect','off')}});if(r.matches&&r.matches('input,textarea')&&!r.hasAttribute('list'))r.setAttribute('autocomplete','off')};nf(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType==1)nf(n)}))).observe(document.body,{childList:true,subtree:true});document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches('input,textarea')&&!t.hasAttribute('list'))t.setAttribute('autocomplete','off')})}
 let TRF='zh-TW',TRT='ja';
 const TRL=[['zh-TW','中文'],['ja','日文'],['en','英文']];
 const trChips=()=>['f','t'].forEach(w=>document.querySelectorAll('#mc .trl[data-w="'+w+'"]').forEach(x=>x.classList.toggle('on',x.dataset.v==(w=='f'?TRF:TRT))));
